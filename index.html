@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Invoice Generator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="header">
+        <div>
+            <h1>Invoice Generator</h1>
+            <p>Create professional invoices in seconds</p>
+        </div>
+
+        <div class="invoice-meta">
+            <div>
+                <label>Invoice No</label>
+                <input type="text" id="invoiceNo" readonly>
+            </div>
+
+            <div>
+                <label>Date</label>
+                <input type="date" id="invoiceDate">
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Company + Client -->
+
+    <section class="top-section">
+
+        <!-- Company -->
+
+        <div class="card">
+
+            <h2>
+                <i class="fa-solid fa-building"></i>
+                Company Details
+            </h2>
+
+            <input
+                    type="text"
+                    id="companyName"
+                    placeholder="Company Name">
+
+            <textarea
+                    id="companyAddress"
+                    placeholder="Company Address"></textarea>
+
+            <input
+                    type="text"
+                    id="companyGST"
+                    placeholder="GST Number">
+
+            <input
+                    type="email"
+                    id="companyEmail"
+                    placeholder="Company Email">
+
+            <input
+                    type="text"
+                    id="companyPhone"
+                    placeholder="Phone Number">
+
+        </div>
+
+
+        <!-- Client -->
+
+        <div class="card">
+
+            <h2>
+                <i class="fa-solid fa-user"></i>
+                Client Details
+            </h2>
+
+            <input
+                    type="text"
+                    id="clientName"
+                    placeholder="Client Name">
+
+            <textarea
+                    id="clientAddress"
+                    placeholder="Client Address"></textarea>
+
+            <input
+                    type="email"
+                    id="clientEmail"
+                    placeholder="Client Email">
+
+            <input
+                    type="text"
+                    id="clientPhone"
+                    placeholder="Phone Number">
+
+        </div>
+
+    </section>
+
+
+    <!-- Invoice Items -->
+
+    <section class="card">
+
+        <div class="table-header">
+
+            <h2>
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                Invoice Items
+            </h2>
+
+            <button id="addItemBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add Item
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="invoiceTable">
+
+                <thead>
+
+                <tr>
+
+                    <th>Description</th>
+
+                    <th width="120">Qty</th>
+
+                    <th width="170">Price</th>
+
+                    <th width="170">Amount</th>
+
+                    <th width="80">Delete</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="invoiceBody">
+
+                <tr>
+
+                    <td>
+                        <input
+                                type="text"
+                                class="description"
+                                placeholder="Product Name">
+                    </td>
+
+                    <td>
+                        <input
+                                type="number"
+                                class="qty"
+                                value="1"
+                                min="1">
+                    </td>
+
+                    <td>
+                        <input
+                                type="number"
+                                class="price"
+                                value="0"
+                                min="0">
+                    </td>
+
+                    <td>
+
+                        <input
+                                class="amount"
+                                type="text"
+                                readonly
+                                value="0.00">
+
+                    </td>
+
+                    <td>
+
+                        <button class="deleteBtn">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Summary -->
+
+    <section class="summary-section">
+
+        <div class="notes card">
+
+            <h2>
+                <i class="fa-solid fa-note-sticky"></i>
+                Notes
+            </h2>
+
+            <textarea
+                    id="notes"
+                    placeholder="Payment terms, thank you message etc..."></textarea>
+
+        </div>
+
+
+        <div class="summary card">
+
+            <div class="row">
+
+                <span>Subtotal</span>
+
+                <span id="subtotal">
+                    ₹0.00
+                </span>
+
+            </div>
+
+            <div class="row">
+
+                <span>GST (%)</span>
+
+                <input
+                        type="number"
+                        id="gst"
+                        value="18">
+
+            </div>
+
+            <div class="row">
+
+                <span>Discount</span>
+
+                <input
+                        type="number"
+                        id="discount"
+                        value="0">
+
+            </div>
+
+            <hr>
+
+            <div class="row total">
+
+                <span>Grand Total</span>
+
+                <span id="grandTotal">
+                    ₹0.00
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Buttons -->
+
+    <section class="action-buttons">
+
+        <button id="saveBtn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save
+
+        </button>
+
+        <button id="printBtn">
+
+            <i class="fa-solid fa-print"></i>
+
+            Print
+
+        </button>
+
+        <button id="pdfBtn">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            Download PDF
+
+        </button>
+
+        <button id="clearBtn">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Clear Invoice
+
+        </button>
+
+    </section>
+
+</div>
+
+<!-- html2pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
